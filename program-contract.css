@@ -1,0 +1,32 @@
+/* Spectrum, Factory capabilities and public drill results. */
+.ly-section { padding: clamp(3.5rem, 7vw, 6rem) 24px; background: #f6f3fc; color: #15184d; }
+.ly-section.paper { background: #fefefe; }
+.ly-wrap { max-width: 1200px; margin: 0 auto; }
+.ly-section h2, .ly-section h3, .ly-hero h1 { margin: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ly-section h2 { font-size: clamp(2rem, 4vw, 2.85rem); max-width: 32ch; }
+.ly-section h3 { font-size: 1.35rem; }
+.ly-section p, .ly-hero p { max-width: 72ch; font-size: 1.1rem; line-height: 1.6; }
+.ly-section a { color: #5536a8; font-weight: 600; text-underline-offset: .2em; }
+.ly-section .ly-note { font-size: .92rem; color: #555677; }
+.ly-stats, .ly-grid { display: grid; gap: 1.5rem; margin: 2rem 0; }
+.ly-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); padding: 0; list-style: none; }
+.ly-stats li { border-top: 2px solid #7d57ea; padding-top: 1rem; }
+.ly-stats strong { display: block; font-size: clamp(1.8rem, 3vw, 2.6rem); color: #23266a; letter-spacing: -.04em; }
+.ly-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.ly-panel { padding: clamp(1.15rem, 2.8vw, 2.1rem); border: 1px solid #ddd7f2; border-radius: 16px; background: white; }
+.ly-panel p:last-child, .ly-section p:last-child { margin-bottom: 0; }
+.ly-hero { padding: 4rem 0 0; max-width: 880px; }
+.ly-hero h1 { font-size: clamp(2.55rem, 5.3vw, 4.1rem); color: white; }
+.ly-hero p { color: #c9c5e4; }
+.ly-hero .ly-label, .ly-section .ly-label { font: 500 .8rem/1.5 'IBM Plex Mono',monospace; letter-spacing: .1em; text-transform: uppercase; }
+.ly-hero .ly-label { color: #e9c48f; }
+.ly-contract { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.ly-fields { margin: 0; }
+.ly-fields div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; border-top: 1px solid #ddd7f2; padding: .85rem 0; }
+.ly-fields dt { font-weight: 600; }
+.ly-fields dd { margin: 0; line-height: 1.5; color: #3d3f6b; }
+.ly-example { margin: 1.4rem 0; padding: 0 0 0 1.15rem; border-left: 3px solid #7d57ea; font-size: 1.3rem; line-height: 1.45; }
+.ly-drills { padding-left: 1.6rem; line-height: 1.55; }
+.ly-drills li { padding: .4rem 0 .4rem .35rem; }
+.ly-drills li::marker { font-family: 'IBM Plex Mono',monospace; color: #6743b5; }
+@media (max-width: 720px) { .ly-contract { grid-template-columns: 1fr; } .ly-fields div { grid-template-columns: 6.2rem 1fr; } }

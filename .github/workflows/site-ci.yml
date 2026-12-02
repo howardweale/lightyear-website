@@ -41,3 +41,25 @@ jobs:
             test-results/
           if-no-files-found: error
           retention-days: 7
+      - name: Collect desktop and 375px page captures
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/website-screenshots"
+          mkdir -p "$output"/{desktop,phone-375}
+          for viewport in desktop phone-375; do
+            for page in index factory spectrum prism aperture solutions proof pricing resources engineers; do
+              mapfile -t matches < <(find test-results -type f -name "$viewport-$page.png")
+              test "${#matches[@]}" -eq 1
+              cp "${matches[0]}" "$output/$viewport/$page.png"
+            done
+          done
+      - name: Attach page screenshots for review
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: website-screenshots
+          path: ${{ runner.temp }}/website-screenshots/
+          retention-days: 30
+          if-no-files-found: error
