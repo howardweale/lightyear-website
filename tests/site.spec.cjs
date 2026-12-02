@@ -224,6 +224,9 @@ const drillFootnote = 'Synthetic workload with simulated money on public CI runn
 
 test('homepage presents the four products and the two recovery outcomes', async ({ page }) => {
   await open(page, 'index.html');
+  // IBM Plex is the site's first-choice face at both review widths.
+  await expect(page.locator('#crash-results')).toHaveCSS('font-family', /IBM Plex Sans/);
+  await expect(page.locator('#crash-results .ly-stats')).toHaveCSS('display', 'grid');
   const products = page.locator('#products');
   await expect(products.getByRole('heading')).toHaveText('Build it, define it, judge it, let anyone check it.');
   const cards = products.getByRole('link');
