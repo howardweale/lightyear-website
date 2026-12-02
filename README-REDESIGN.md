@@ -9,9 +9,7 @@ Drop-in replacements for the eight pages of `howardweale/lightyear-website`:
 - Animations are inline (no iframes): the 10-second repair loop (index),
   Dark Factory at Work (proof) and Your Agent, One Judge (verify), each with
   Pause, and prefers-reduced-motion respected.
-- Leave `CNAME` as it is. `loop-in-10-seconds.html`, `dark-factory-at-work.html`,
-  `verify-animation.html`, `verify-how-it-works.html` and `index-9.html` are no
-  longer linked and can be kept or removed.
+- Leave `CNAME` as it is. The five unlinked legacy pages have been removed.
 - Placeholder links to fill before publishing: "View receipt", "Get the verifier",
   "Download the evidence pack", "Send us one job", and the Sprint booking buttons
   (they point at in-page anchors today).
@@ -38,7 +36,7 @@ Homepage (index.html):
    until the public verifier repository exists.
 Placeholder links still to set: View receipt (x2), Explore the graph, Security pack, Book a Verification Sprint, Contact.
 
-All mentions of CardDemo, its program names and the GitHub repository were removed site-wide on 2026-11-07.
+All references to the sample application, its program names and its repository were removed site-wide on 2026-11-07.
 
 ## Update 2026-11-07 (b): product names Prism and Aperture
 - New homepage section "Lightyear Prism · the verdict engine" (#prism): animated SVG of a legacy
@@ -75,7 +73,7 @@ was removed; Aperture's "Read the guide" button was removed until the public rep
 ## (g) 7 Nov, 12:05: product names
 - "Verdict Engine" is now "Lightyear Prism" on every page (copy, diagrams and labels).
 - "Lightyear Verify" is retired as a name; the Verify page now says "Lightyear Prism over MCP". The MCP server's technical id (lightyear-verify) is unchanged in the diagram because that is its name in the code.
-- No page uses CardDemo, Verdict Engine or Lightyear Verify.
+- Pages omit the sample application name and retired product names.
 
 ## (h) 7 Nov, afternoon: accuracy corrections
 - Knowledge-graph size corrected to 11,336 entities and 13,491 links (homepage). The earlier 11,347 / 13,504 came from an older build of the graph.

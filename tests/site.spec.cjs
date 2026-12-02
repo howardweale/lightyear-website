@@ -9,7 +9,7 @@ const test = base.extend({
   },
 });
 const pages = [
-  'index.html', 'prism.html', 'factory.html', 'aperture.html', 'solutions.html',
+  'index.html', 'spectrum.html', 'prism.html', 'factory.html', 'aperture.html', 'solutions.html',
   'proof.html', 'pricing.html', 'resources.html', 'engineers.html',
 ];
 
@@ -64,14 +64,16 @@ for (const file of pages) {
     try {
       await noHorizontalScroll(page);
     } finally {
+      const screenshot = testInfo.outputPath(testInfo.project.name + '-' + file.replace('.html', '.png'));
+      await page.screenshot({ path: screenshot, fullPage: true });
       await testInfo.attach('full-page', {
-        body: await page.screenshot({ fullPage: true }),
+        path: screenshot,
         contentType: 'image/png',
       });
     }
   });
 
-  test(file + ' Products menu has exactly three product links and closes without overflow', async ({ page }, testInfo) => {
+  test(file + ' Products menu has exactly four product links and closes without overflow', async ({ page }, testInfo) => {
     await open(page, file);
     const menu = page.locator('details.lynav');
     await expect(menu).toHaveCount(1);
@@ -80,11 +82,12 @@ for (const file of pages) {
     await menu.locator('summary').click();
     await expect(menu).toHaveAttribute('open', '');
     const links = menu.getByRole('link');
-    await expect(links).toHaveCount(3);
+    await expect(links).toHaveCount(4);
     for (const [index, label, target] of [
-      [0, 'Lightyear Prism', 'prism.html'],
-      [1, 'Lightyear Factory', 'factory.html'],
-      [2, 'Lightyear Aperture', 'aperture.html'],
+      [0, 'Lightyear Factory', 'factory.html'],
+      [1, 'Lightyear Spectrum', 'spectrum.html'],
+      [2, 'Lightyear Prism', 'prism.html'],
+      [3, 'Lightyear Aperture', 'aperture.html'],
     ]) {
       await expect(links.nth(index)).toBeVisible();
       await expect(links.nth(index)).toContainText(label);
@@ -216,3 +219,93 @@ for (const [file, playerId, controlId, suffix = ''] of [
     await noHorizontalScroll(page);
   });
 }
+
+const drillFootnote = 'Synthetic workload with simulated money on public CI runners, PostgreSQL 17. Not yet covered: power or disk loss, separate physical machines, real provider billing, bank-scale volume.';
+
+test('homepage presents the four products and the two recovery outcomes', async ({ page }) => {
+  await open(page, 'index.html');
+  // IBM Plex is the site's first-choice face at both review widths.
+  await expect(page.locator('#crash-results')).toHaveCSS('font-family', /IBM Plex Sans/);
+  await expect(page.locator('#crash-results .ly-stats')).toHaveCSS('display', 'grid');
+  const products = page.locator('#products');
+  await expect(products.getByRole('heading')).toHaveText('Build it, define it, judge it, let anyone check it.');
+  const cards = products.getByRole('link');
+  await expect(cards).toHaveCount(4);
+  expect(await cards.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual([
+    'factory.html', 'spectrum.html', 'prism.html', 'aperture.html',
+  ]);
+  await expect(cards.nth(0)).toContainText('AI agents convert the code. Graph-on gives them exact, source-linked context; Orchestrator runs the work at scale, with exact books.');
+  await expect(cards.nth(1).locator('small')).toHaveText('New');
+  await expect(cards.nth(1)).toContainText('The contract for each program: every behavior the new code must keep, tied to the source lines and the recorded run that prove it.');
+  await expect(cards.nth(2)).toContainText('The independent judge. Compares the old system and the new one field by field and signs one of three verdicts.');
+  await expect(cards.nth(3)).toContainText('The open verifier. Anyone can re-check our evidence offline, without trusting us.');
+  const results = page.locator('#factory-strip + #crash-results');
+  await expect(results.getByRole('heading')).toHaveText('Crashed on purpose. Never charged twice.');
+  await expect(results.locator('li')).toHaveText(['1,000 / 1,000 jobs completed in the normal run', '0 duplicate charges', '≈2 s standby takeover', '6 drills in public CI']);
+  await expect(results).toContainText('999 jobs finished and one was held for review');
+  await expect(results.locator('.ly-note')).toHaveText(drillFootnote);
+  await results.getByRole('link').click();
+  await expect(page).toHaveURL(/proof\.html#orchestrator-crash-failover$/);
+});
+
+test('Spectrum connects the example, evidence states and review conditions', async ({ page }) => {
+  await open(page, 'spectrum.html');
+  await expect(page.locator('h1')).toHaveText('Every behavior the new code must keep, with its proof.');
+  await expect(page.locator('#contract-row dt')).toHaveText(['Claim', 'Source lines', 'Map anchor', 'Recorded run', 'Fingerprint']);
+  await expect(page.locator('#contract-row blockquote')).toHaveText('The interest run takes one balance from $1,500.00 to $1,526.52 and leaves the other unchanged.');
+  const states = page.locator('#claim-states');
+  await expect(states.locator('h2')).toContainText('Only Confirmed counts');
+  await expect(states.locator('h3')).toHaveText(['Confirmed', 'Observed only', 'Open']);
+  await expect(states).toContainText('22 behaviors across two batch programs');
+  await expect(states).toContainText('18 confirmed for the cited public test inputs, not every possible input');
+  await expect(page.locator('#claim-changes h2')).toHaveText('A change re-opens the claim.');
+  await expect(page.locator('#where-it-fits h3')).toHaveText(['Graph-on informs it.', 'Prism enforces it.', 'Aperture replays it.']);
+  const targets = await page.locator('#where-it-fits a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(targets).toEqual(['factory.html#graph-on', 'prism.html', 'aperture.html']);
+  await expect(page.locator('nav [aria-current="page"]')).toHaveAttribute('href', 'spectrum.html');
+});
+
+test('Factory explains the graph comparison and the settlement policy', async ({ page }) => {
+  await open(page, 'factory.html');
+  const graph = page.locator('#graph-on');
+  await expect(graph.locator('h2')).toHaveText('Graph-on: context the agents can trust');
+  for (const detail of ['one topic at a time from a frozen map', 'source file and line', 'builder gets no map', 'benefit has yet to be measured']) {
+    await expect(graph).toContainText(detail);
+  }
+  const work = page.locator('#orchestrator');
+  await expect(work.locator('h2')).toHaveText('Orchestrator: agent work at scale, with exact books');
+  for (const detail of ['reserves its budget', 'settles exactly once', 'never resends blindly']) {
+    await expect(work).toContainText(detail);
+  }
+  await work.getByRole('link').click();
+  await expect(page.locator(':target h2')).toHaveText('Orchestrator crash and failover');
+});
+
+test('proof gives all six drills, their scope and the diligence contact', async ({ page }) => {
+  await open(page, 'proof.html');
+  const card = page.locator('#orchestrator-crash-failover');
+  await expect(card.locator('li strong')).toHaveText(['Worker kills.', 'PostgreSQL books.', 'PostgreSQL provider.', 'Database-server crash.', 'Unsafe takeovers refused.', 'Standby takeover.']);
+  await expect(card.locator('li').nth(3)).toContainText('≈1 s in the native drill');
+  await expect(card.locator('li').nth(5)).toContainText('≈2 s in CI');
+  await expect(card.locator('.ly-note')).toHaveText(drillFootnote);
+  await expect(card.getByRole('link')).toHaveCount(1);
+  await expect(card.getByRole('link', { name: 'Evidence available for technical diligence' })).toHaveAttribute('href', /^mailto:/);
+});
+
+test('retired pages are absent from the static deployment and site links', async ({ request }) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '..');
+  const retired = ['index-9.html', 'loop-in-10-seconds.html', 'dark-factory-at-work.html', 'verify-animation.html', 'verify-how-it-works.html'];
+  const excluded = ['card' + 'demo', 'int' + 'calc', 'post' + 'tran'].join('|');
+  const publicFiles = fs.readdirSync(root).filter(name => name.endsWith('.html'));
+  for (const name of retired) {
+    expect(fs.existsSync(path.join(root, name))).toBe(false);
+    expect((await request.get('/' + name)).status()).toBe(404);
+  }
+  for (const name of publicFiles) {
+    const html = fs.readFileSync(path.join(root, name), 'utf8');
+    expect(html).not.toMatch(new RegExp(excluded, 'i'));
+    for (const obsolete of retired) expect(html).not.toContain(obsolete);
+  }
+});
