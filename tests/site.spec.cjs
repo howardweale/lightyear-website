@@ -234,7 +234,7 @@ test('homepage presents the four products and the two recovery outcomes', async 
   expect(await cards.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual([
     'factory.html', 'spectrum.html', 'prism.html', 'aperture.html',
   ]);
-  await expect(cards.nth(0)).toContainText('AI agents convert the code. Graph-on gives them exact, source-linked context; Orchestrator runs the work at scale with books that always balance.');
+  await expect(cards.nth(0)).toContainText('AI agents convert the code. Graph-on gives them exact, source-linked context; Orchestrator runs the work at scale, with exact books.');
   await expect(cards.nth(1).locator('small')).toHaveText('New');
   await expect(cards.nth(1)).toContainText('The contract for each program: every behavior the new code must keep, tied to the source lines and the recorded run that prove it.');
   await expect(cards.nth(2)).toContainText('The independent judge. Compares the old system and the new one field by field and signs one of three verdicts.');
