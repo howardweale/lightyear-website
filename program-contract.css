@@ -30,3 +30,159 @@
 .ly-drills li { padding: .4rem 0 .4rem .35rem; }
 .ly-drills li::marker { font-family: 'IBM Plex Mono',monospace; color: #6743b5; }
 @media (max-width: 720px) { .ly-contract { grid-template-columns: 1fr; } .ly-fields div { grid-template-columns: 6.2rem 1fr; } }
+
+/* Spectrum contract illustration and evidence panels. */
+.lysp{margin:2rem 0 0;--t:16s;background:#0E1038;border:1px solid #2E3175;border-radius:18px;padding:clamp(16px,2.6vw,28px);color:#E9E6F7}
+.lysp *{box-sizing:border-box}
+.lysp-top{display:grid;grid-template-columns:1.25fr .9fr 1fr;gap:14px}
+.lysp-card{background:#15184D;border:1px solid #2E3175;border-radius:12px;padding:14px 16px;min-width:0;position:relative}
+.lysp-k{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:1.4px;color:#8E8BB8;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.lysp-k b{font-weight:500;color:#5D5A8E}
+/* source panel */
+.lysp-code{font:13px/1.75 'IBM Plex Mono',monospace;margin:0;white-space:pre;overflow:hidden;color:#B9B5DC}
+.lysp-code span{display:block;padding:0 6px;border-radius:4px;position:relative}
+.lysp-code i{font-style:normal;color:#5D5A8E;margin-right:12px}
+.lysp-code .hl{animation:lysp-hl var(--t) infinite}
+.lysp-code .ed{position:absolute;left:6px;top:0;right:0;color:#F4B66A;opacity:0;animation:lysp-edit var(--t) infinite}
+.lysp-code .orig{animation:lysp-orig var(--t) infinite}
+@keyframes lysp-hl{0%,12%{background:transparent;color:#B9B5DC}17%,100%{background:rgba(125,87,234,.28);color:#fff}}
+@keyframes lysp-edit{0%,70%{opacity:0}72%,82%{opacity:1}85%,100%{opacity:0}}
+@keyframes lysp-orig{0%,70%{opacity:1}72%,82%{opacity:0}85%,100%{opacity:1}}
+/* map panel */
+.lysp-map svg{display:block;width:100%;height:auto}
+.lysp-map .edge{stroke:#3A3E8C;stroke-width:2}
+.lysp-map .node{fill:#23266A;stroke:#5458A8;stroke-width:2}
+.lysp-map .anchor{animation:lysp-anchor var(--t) infinite;transform-origin:120px 70px;transform-box:view-box}
+.lysp-map .ring{fill:none;stroke:#E9C48F;stroke-width:2;opacity:0;animation:lysp-ring var(--t) infinite;transform-origin:120px 70px;transform-box:view-box}
+.lysp-map text{font:500 10px 'IBM Plex Mono',monospace;fill:#8E8BB8}
+.lysp-map .lit{animation:lysp-edge var(--t) infinite}
+@keyframes lysp-anchor{0%,24%{fill:#23266A;stroke:#5458A8}29%,100%{fill:#E9C48F;stroke:#FFF1D6}}
+@keyframes lysp-ring{0%,25%{opacity:0;transform:scale(.6)}29%{opacity:.9;transform:scale(1)}36%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes lysp-edge{0%,24%{stroke:#3A3E8C}29%,100%{stroke:#C9B8F8}}
+/* run panel */
+.lysp-run{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.lysp-acct{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;background:#0E1038;border:1px solid #2E3175;border-radius:10px;padding:10px 12px}
+.lysp-acct .who{font:500 11px 'IBM Plex Mono',monospace;color:#8E8BB8;letter-spacing:1px}
+.lysp-num{font:600 18px/1.2 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:#fff;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.lysp-num .arr{color:#8E8BB8;font-weight:400}
+.lysp-num .after{color:#9FE3BC;opacity:0;animation:lysp-after var(--t) infinite}
+.lysp-same{font-size:13px;color:#9FE3BC;opacity:0;animation:lysp-after var(--t) infinite}
+@keyframes lysp-after{0%,38%{opacity:0;transform:translateY(4px)}44%,100%{opacity:1;transform:none}}
+/* connector rail */
+.lysp-rail{height:26px;position:relative;margin:4px 0}
+.lysp-rail::before{content:"";position:absolute;left:8%;right:8%;top:12px;height:2px;background:linear-gradient(90deg,#7D57EA,#E9C48F,#36B8A6);opacity:.35}
+.lysp-rail span{position:absolute;top:7px;width:12px;height:12px;border-radius:50%;background:#E9C48F;box-shadow:0 0 12px #E9C48F;left:8%;opacity:0;animation:lysp-dot var(--t) infinite}
+@keyframes lysp-dot{0%,4%{left:8%;opacity:0}6%{opacity:1}54%{left:92%;opacity:1}58%,100%{left:92%;opacity:0}}
+/* contract row */
+.lysp-row{background:#15184D;border:1px solid #3A3E8C;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.lysp-claim{font-size:15.5px;line-height:1.45;color:#fff;margin:0 0 12px}
+.lysp-claim em{font-style:normal;color:#E9C48F}
+.lysp-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.lysp-chips li{font:500 12px/1 'IBM Plex Mono',monospace;padding:8px 10px 8px 28px;border-radius:999px;border:1.5px dashed #4A4E99;color:#8E8BB8;position:relative;white-space:nowrap}
+.lysp-chips li::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:1.5px solid currentColor;background:radial-gradient(circle,currentColor 0 2.5px,transparent 3px)}
+.lysp-chips li{animation:var(--a) var(--t) infinite}
+.lysp-chips .c1{--a:lysp-c1}.lysp-chips .c2{--a:lysp-c2}.lysp-chips .c3{--a:lysp-c3}.lysp-chips .c4{--a:lysp-c4}.lysp-chips .c5{--a:lysp-c5}
+@keyframes lysp-c1{0%,5%{border-style:dashed;border-color:#4A4E99;color:#8E8BB8;background:transparent}8%,100%{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}}
+@keyframes lysp-c2{0%,15%{border-style:dashed;border-color:#4A4E99;color:#8E8BB8;background:transparent}18%,71%{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}73%,84%{border-style:dashed;border-color:#F4B66A;color:#F4B66A;background:rgba(244,182,106,.08)}87%,100%{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}}
+@keyframes lysp-c3{0%,27%{border-style:dashed;border-color:#4A4E99;color:#8E8BB8;background:transparent}30%,100%{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}}
+@keyframes lysp-c4{0%,40%{border-style:dashed;border-color:#4A4E99;color:#8E8BB8;background:transparent}43%,100%{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}}
+@keyframes lysp-c5{0%,51%{border-style:dashed;border-color:#4A4E99;color:#8E8BB8;background:transparent}54%,71%{border-style:solid;border-color:#E9C48F;color:#FFF1D6;background:rgba(233,196,143,.16)}73%,86%{border-style:dashed;border-color:#F4B66A;color:#F4B66A;background:rgba(244,182,106,.08)}89%,100%{border-style:solid;border-color:#E9C48F;color:#FFF1D6;background:rgba(233,196,143,.16)}}
+/* status badge: three stacked states, one visible at a time */
+.lysp-badge{position:relative;width:180px;height:62px}
+.lysp-badge div{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:0 14px;font:600 15px/1.2 'IBM Plex Sans',Arial,sans-serif;opacity:0}
+.lysp-badge small{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.8px;opacity:.85;margin-top:3px}
+.lysp-badge .s-open{background:#2A2246;border:1.5px dashed #F4B66A;color:#F4B66A;animation:lysp-open var(--t) infinite}
+.lysp-badge .s-obs{background:#24275F;border:1.5px solid #8F6EF0;color:#D8CCF8;animation:lysp-obs var(--t) infinite}
+.lysp-badge .s-conf{background:#12573A;border:1.5px solid #9FE3BC;color:#C9F5DC;animation:lysp-conf var(--t) infinite}
+@keyframes lysp-open{0%,42%{opacity:1}44%,72%{opacity:0}74%,86%{opacity:1}88%,100%{opacity:0}}
+@keyframes lysp-obs{0%,43%{opacity:0}45%,54%{opacity:1}56%,100%{opacity:0}}
+@keyframes lysp-conf{0%,55%{opacity:0}57%,72%{opacity:1}74%,87%{opacity:0}89%,100%{opacity:1}}
+/* caption line under the stage */
+.lysp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.lysp-step{position:relative;height:20px;flex:1 1 320px;font:500 12px/20px 'IBM Plex Mono',monospace;color:#C9C5E4}
+.lysp-step span{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.lysp-step span:nth-child(1){animation:lysp-s1 var(--t) infinite}
+.lysp-step span:nth-child(2){animation:lysp-s2 var(--t) infinite}
+.lysp-step span:nth-child(3){animation:lysp-s3 var(--t) infinite}
+.lysp-step span:nth-child(4){animation:lysp-s4 var(--t) infinite}
+.lysp-step span:nth-child(5){animation:lysp-s5 var(--t) infinite}
+.lysp-step span:nth-child(6){animation:lysp-s6 var(--t) infinite}
+@keyframes lysp-s1{0%,1%{opacity:0}3%,13%{opacity:1}15%,100%{opacity:0}}
+@keyframes lysp-s2{0%,14%{opacity:0}16%,25%{opacity:1}27%,100%{opacity:0}}
+@keyframes lysp-s3{0%,26%{opacity:0}28%,38%{opacity:1}40%,100%{opacity:0}}
+@keyframes lysp-s4{0%,39%{opacity:0}41%,55%{opacity:1}57%,100%{opacity:0}}
+@keyframes lysp-s5{0%,56%{opacity:0}58%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes lysp-s6{0%,71%{opacity:0}73%,97%{opacity:1}99%,100%{opacity:0}}
+.lysp-btn{font:500 13px 'IBM Plex Sans',Arial,sans-serif;color:#E9E6F7;background:transparent;border:1px solid #4A4E99;border-radius:8px;padding:7px 12px;cursor:pointer}
+.lysp-btn:hover,.lysp-btn:focus-visible{border-color:#E9C48F;outline:none}
+.lysp.paused *{animation-play-state:paused !important}
+/* phones: stack the three evidence panels */
+@media (max-width:860px){.lysp-top{grid-template-columns:1fr}.lysp-rail{display:none}.lysp-row{grid-template-columns:1fr}.lysp-badge{width:100%}}
+@media (max-width:420px){.lysp-code{font-size:10.5px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.lysp-code i{margin-right:6px}}
+@media (max-width:600px){.lysp-step{height:36px;line-height:18px}.lysp-step span{white-space:normal;right:0}}
+/* reduced motion: show the finished, confirmed row; hide the edit beat */
+@media (prefers-reduced-motion: reduce){
+  .lysp *{animation:none !important}
+  .lysp-code .hl{background:rgba(125,87,234,.28);color:#fff}
+  .lysp-code .ed{opacity:0}
+  .lysp-map .anchor{fill:#E9C48F;stroke:#FFF1D6}.lysp-map .lit{stroke:#C9B8F8}
+  .lysp-num .after,.lysp-same{opacity:1}
+  .lysp-chips li{border-style:solid;border-color:#7D57EA;color:#fff;background:rgba(125,87,234,.22)}
+  .lysp-badge .s-conf{opacity:1}
+  .lysp-step span:nth-child(5){opacity:1}
+  .lysp-btn,.lysp-rail span{display:none}
+}
+
+/* =========================================================
+   2 · First catalog strip (22 blocks)
+   ========================================================= */
+.lycat{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:6px;margin:1.4rem 0 1rem}
+.lycat i{aspect-ratio:1/1.35;border-radius:6px;display:block}
+.lycat .cf,.lycat-key .cf{background:#1E8A5B}
+.lycat .ob,.lycat-key .ob{background:#C9B8F8}
+.lycat .op,.lycat-key .op{background:transparent;border:2px dashed #C08A3E}
+.lycat-key{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:0;margin:0 0 1rem;font-size:.98rem;color:#3D3F6B}
+.lycat-key li{display:flex;gap:9px;align-items:center}
+.lycat-key i{width:14px;height:18px;border-radius:4px;display:inline-block}
+.lycat-key strong{color:#15184D;font-size:1.35rem;letter-spacing:-.02em}
+@media (max-width:600px){.lycat{grid-template-columns:repeat(11,minmax(0,1fr))}}
+
+/* =========================================================
+   3 · Lifecycle of a claim
+   ========================================================= */
+.lylife{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:0;margin-top:1.8rem}
+.lylife .st{background:#fff;border:1px solid #DDD7F2;border-radius:16px;padding:20px 22px}
+.lylife .st h3{margin:0 0 .45rem;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.lylife .st p{font-size:.98rem;margin:0;color:#3D3F6B}
+.lylife .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.lylife .open .dot{border:2px dashed #C08A3E}
+.lylife .obs .dot{background:#C9B8F8}
+.lylife .conf{border:2px solid #1E8A5B;background:#F1FAF5}
+.lylife .conf .dot{background:#1E8A5B}
+.lylife .ar{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 12px;font:500 11px/1.3 'IBM Plex Mono',monospace;color:#6743B5;text-align:center;max-width:120px}
+.lylife .ar svg{margin-bottom:6px}
+.lyback{margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#FBF1E3;border:1px solid #E8C99A;color:#7A4A10;font-size:.98rem}
+.lyback svg{flex:none}
+@media (max-width:860px){.lylife{grid-template-columns:1fr}.lylife .ar{flex-direction:row;gap:8px;padding:10px 0;max-width:none}.lylife .ar svg{transform:rotate(90deg);margin:0}}
+
+/* =========================================================
+   4 · Where Spectrum fits
+   ========================================================= */
+.lyfit{display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr auto 1fr;align-items:center;margin-top:1.8rem}
+.lyfit .n{background:#fff;border:1px solid #DDD7F2;border-radius:14px;padding:16px 18px;min-height:128px}
+.lyfit .n.me{background:#15184D;color:#E9E6F7;border-color:#15184D;box-shadow:0 14px 30px rgba(21,24,77,.25)}
+.lyfit .n .v{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:#6743B5}
+.lyfit .n.me .v{color:#E9C48F}
+.lyfit .n h3{margin:.3rem 0 .4rem;font-size:1.15rem}
+.lyfit .n p{margin:0;font-size:.93rem;line-height:1.5;color:#3D3F6B}
+.lyfit .n.me p{color:#C9C5E4}
+.lyfit .j{color:#7D57EA;padding:0 8px;font-size:22px}
+@media (max-width:900px){.lyfit{grid-template-columns:1fr}.lyfit .j{transform:rotate(90deg);text-align:center;padding:6px 0}}
+
+.lysp-code em { font-style: normal; }
+.lysp-line-spacer { visibility: hidden; }
+.lysp-caption { font-size: .85rem; line-height: 1.5; color: #b9b5dc; margin: 12px 0 0; }
+.lyfit .me h3 { color: white; }
+@media (max-width: 600px) {
+  .lysp-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

@@ -64,6 +64,16 @@ for (const file of pages) {
     try {
       await noHorizontalScroll(page);
     } finally {
+      if (file === 'spectrum.html') {
+        // Capture the real Observed-only frame halfway through the 16-second loop.
+        await page.locator('.lysp').evaluate(player => {
+          for (const animation of player.getAnimations({ subtree: true })) {
+            animation.pause();
+            animation.currentTime = animation.effect.getTiming().duration / 2;
+          }
+        });
+        await expect(page.locator('.lysp-badge .s-obs')).toHaveCSS('opacity', '1');
+      }
       const screenshot = testInfo.outputPath(testInfo.project.name + '-' + file.replace('.html', '.png'));
       await page.screenshot({ path: screenshot, fullPage: true });
       await testInfo.attach('full-page', {
@@ -254,15 +264,53 @@ test('Spectrum connects the example, evidence states and review conditions', asy
   await expect(page.locator('#contract-row dt')).toHaveText(['Claim', 'Source lines', 'Map anchor', 'Recorded run', 'Fingerprint']);
   await expect(page.locator('#contract-row blockquote')).toHaveText('The interest run takes one balance from $1,500.00 to $1,526.52 and leaves the other unchanged.');
   const states = page.locator('#claim-states');
-  await expect(states.locator('h2')).toContainText('Only Confirmed counts');
-  await expect(states.locator('h3')).toHaveText(['Confirmed', 'Observed only', 'Open']);
-  await expect(states).toContainText('22 behaviors across two batch programs');
-  await expect(states).toContainText('18 confirmed for the cited public test inputs, not every possible input');
-  await expect(page.locator('#claim-changes h2')).toHaveText('A change re-opens the claim.');
-  await expect(page.locator('#where-it-fits h3')).toHaveText(['Graph-on informs it.', 'Prism enforces it.', 'Aperture replays it.']);
+  await expect(states.locator('h3')).toHaveText(['Open', 'Observed only', 'Confirmed']);
+  await expect(states).toContainText('Only this state counts');
+  await expect(page.locator('#claim-changes')).toContainText('A change re-opens the claim.');
+  const catalog = page.locator('#first-catalog');
+  await expect(catalog.getByRole('img', { name: '22 behaviors: 18 confirmed, 2 observed only, 2 open' })).toBeVisible();
+  await expect(catalog.locator('.lycat > i')).toHaveCount(22);
+  for (const [state, count] of [['cf', 18], ['ob', 2], ['op', 2]]) {
+    await expect(catalog.locator('.lycat > .' + state)).toHaveCount(count);
+  }
+  await expect(catalog.locator('.lycat-key li')).toHaveText(['18 confirmed', '2 observed only', '2 open']);
+  await expect(catalog).toContainText('Confirmed for the cited public test inputs, not every possible input.');
+  await expect(page.locator('#where-it-fits h3')).toHaveText(['Graph-on', 'Spectrum', 'Prism', 'Aperture']);
+  await expect(page.locator('#where-it-fits .v')).toHaveText(['informs', 'defines', 'enforces', 'replays']);
   const targets = await page.locator('#where-it-fits a').evaluateAll(links => links.map(link => link.getAttribute('href')));
   expect(targets).toEqual(['factory.html#graph-on', 'prism.html', 'aperture.html']);
   await expect(page.locator('nav [aria-current="page"]')).toHaveAttribute('href', 'spectrum.html');
+});
+
+
+test('Spectrum lets readers pause and resume the evidence illustration', async ({ page }) => {
+  await open(page, 'spectrum.html');
+  const player = page.locator('.lysp');
+  await expect(player).toBeVisible();
+  await expect(page.locator('.lysp-caption')).toContainText('the source excerpt is simplified');
+  const button = player.getByRole('button', { name: 'Pause animation' });
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  const badge = player.locator('.s-conf');
+  await expect(badge).toHaveCSS('animation-name', 'lysp-conf');
+  await button.click();
+  const play = player.getByRole('button', { name: 'Play animation' });
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await expect(badge).toHaveCSS('animation-play-state', 'paused');
+  await play.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await expect(badge).toHaveCSS('animation-play-state', 'running');
+});
+
+test('Spectrum shows a static Confirmed row when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'spectrum.html');
+  const player = page.locator('.lysp');
+  await expect(player.locator('.s-conf')).toHaveCSS('opacity', '1');
+  await expect(player.locator('.s-open')).toHaveCSS('opacity', '0');
+  await expect(player.locator('.s-obs')).toHaveCSS('opacity', '0');
+  await expect(player.getByRole('button', { includeHidden: true })).toBeHidden();
+  expect(await player.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await noHorizontalScroll(page);
 });
 
 test('Factory explains the graph comparison and the settlement policy', async ({ page }) => {

@@ -63,7 +63,64 @@ html{scroll-behavior:smooth}
 <p class="ly-label">Lightyear Spectrum</p>
 <h1>Every behavior the new code must keep, with its proof.</h1>
 <p>Spectrum is the contract for one program. Each row tells you what the program does and gives you the evidence to check it.</p>
-</div></div></section>
+</div>
+<figure class="lysp" id="lyspPlayer" aria-label="Animation: one contract row is assembled. The claim is linked to its source lines, a point in the frozen map and a recorded public run, then fingerprinted and confirmed. A source edit re-opens the claim until it is checked again.">
+  <div class="lysp-top" aria-hidden="true">
+    <div class="lysp-card">
+      <div class="lysp-k">Source lines <b>original program</b></div>
+<pre class="lysp-code"><span><i>0210</i>READ ACCOUNT-FILE INTO ACCT-REC</span><span><i>0211</i>IF ACCT-ACTIVE</span><span class="hl"><i>0212</i>  COMPUTE WS-INT = WS-BAL * WS-RATE / 1200</span><span class="hl"><i>0213</i>  <em class="orig">ADD WS-INT TO WS-BAL</em><em class="ed"><i class="lysp-line-spacer">0213</i>  ADD WS-INT TO WS-BAL ROUNDED  ← edited</em></span><span class="hl"><i>0214</i>  REWRITE ACCT-REC</span><span><i>0215</i>END-IF</span></pre>
+    </div>
+    <div class="lysp-card lysp-map">
+      <div class="lysp-k">Map anchor <b>frozen map</b></div>
+      <svg viewBox="0 0 240 140">
+        <line class="edge" x1="40" y1="30" x2="120" y2="70"/>
+        <line class="edge lit" x1="120" y1="70" x2="200" y2="30"/>
+        <line class="edge" x1="120" y1="70" x2="60" y2="118"/>
+        <line class="edge lit" x1="120" y1="70" x2="190" y2="116"/>
+        <circle class="node" cx="40" cy="30" r="9"/><circle class="node" cx="200" cy="30" r="9"/>
+        <circle class="node" cx="60" cy="118" r="9"/><circle class="node" cx="190" cy="116" r="9"/>
+        <circle class="ring" cx="120" cy="70" r="18"/>
+        <circle class="node anchor" cx="120" cy="70" r="12"/>
+        <text x="14" y="84">balance update</text>
+        <text x="8" y="14">account file</text><text x="168" y="14">rate</text>
+      </svg>
+    </div>
+    <div class="lysp-card">
+      <div class="lysp-k">Recorded run <b>public input</b></div>
+      <div class="lysp-run">
+        <div class="lysp-acct"><span class="who">ACCT A</span><span class="lysp-num">$1,500.00 <span class="arr">→</span> <span class="after">$1,526.52</span></span></div>
+        <div class="lysp-acct"><span class="who">ACCT B</span><span class="lysp-same">unchanged</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="lysp-rail" aria-hidden="true"><span></span></div>
+  <div class="lysp-row" aria-hidden="true">
+    <div>
+      <p class="lysp-claim">“The interest run takes one balance from <em>$1,500.00</em> to <em>$1,526.52</em> and leaves the other unchanged.”</p>
+      <ul class="lysp-chips">
+        <li class="c1">claim</li><li class="c2">source lines</li><li class="c3">map anchor</li><li class="c4">recorded run</li><li class="c5">fingerprint</li>
+      </ul>
+    </div>
+    <div class="lysp-badge">
+      <div class="s-open">Open<small>NEEDS A CHECK</small></div>
+      <div class="s-obs">Observed only<small>RUN SEEN · SOURCE PENDING</small></div>
+      <div class="s-conf">Confirmed<small>SOURCE + RUN AGREE</small></div>
+    </div>
+  </div>
+  <figcaption class="lysp-foot">
+    <div class="lysp-step" aria-hidden="true">
+      <span>1 · State one behavior the new code must keep</span>
+      <span>2 · Tie it to the exact source lines</span>
+      <span>3 · Pin it to a point in the frozen map</span>
+      <span>4 · Show it in a recorded public run</span>
+      <span>5 · Fingerprint the evidence → Confirmed</span>
+      <span>6 · A source edit re-opens it until it is checked again</span>
+    </div>
+    <button type="button" class="lysp-btn" id="lyspPause" aria-pressed="false">Pause animation</button>
+  </figcaption>
+</figure>
+<p class="lysp-caption">Illustration of one contract row. The claim is from the first catalog; the source excerpt is simplified.</p>
+</div></section>
 <main>
 <section class="ly-section paper" id="contract-row"><div class="ly-wrap ly-contract">
 <div><h2>What one contract row holds</h2>
@@ -78,25 +135,41 @@ html{scroll-behavior:smooth}
 </dl>
 </div></section>
 <section class="ly-section" id="claim-states"><div class="ly-wrap">
-<h2>Three states. Only Confirmed counts.</h2>
-<div class="ly-grid">
-<article class="ly-panel"><h3>Confirmed</h3><p>The source and a recorded public run both support the claim for the cited inputs.</p></article>
-<article class="ly-panel"><h3>Observed only</h3><p>A public run shows the behavior. Its source explanation still needs to be verified.</p></article>
-<article class="ly-panel"><h3>Open</h3><p>The evidence is incomplete. The row stays visible as a question to resolve.</p></article>
+<h2>How a claim earns “Confirmed”</h2>
+<div class="lylife">
+  <div class="st open"><h3><span class="dot"></span>Open</h3><p>The evidence is incomplete. The row stays visible as a question to resolve.</p></div>
+  <div class="ar"><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="#7D57EA" stroke-width="2"/></svg>a public run shows it</div>
+  <div class="st obs"><h3><span class="dot"></span>Observed only</h3><p>A recorded run shows the behavior. Its source explanation still needs to be verified.</p></div>
+  <div class="ar"><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="#7D57EA" stroke-width="2"/></svg>source lines agree</div>
+  <div class="st conf"><h3><span class="dot"></span>Confirmed</h3><p>The source and a recorded public run both support the claim for the cited inputs. Only this state counts.</p></div>
 </div>
-<p>First catalog: 22 behaviors across two batch programs from a public mainframe reference application; 18 confirmed for the cited public test inputs, not every possible input.</p>
+<div class="lyback" id="claim-changes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="#B5762A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A change re-opens the claim.</strong> If the source, the map or the reference runtime changes, the fingerprint changes and the row goes back to Open until it is checked again.</span></div>
 </div></section>
-<section class="ly-section paper" id="claim-changes"><div class="ly-wrap ly-contract">
-<h2>A change re-opens the claim.</h2>
-<p>Confirmation belongs to a particular source, map and reference runtime. When one changes, the affected row needs a fresh check before its behavior can count as confirmed again.</p>
+<section class="ly-section paper" id="first-catalog"><div class="ly-wrap">
+<h2>The first catalog, block by block</h2>
+<p>Each block is one behavior from two batch programs in a public mainframe reference application. Only the green blocks count.</p>
+<div class="lycat" role="img" aria-label="22 behaviors: 18 confirmed, 2 observed only, 2 open">
+  <i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="ob"></i><i class="ob"></i><i class="op"></i><i class="op"></i>
+</div>
+<ul class="lycat-key">
+  <li><i class="cf"></i><strong>18</strong> confirmed</li>
+  <li><i class="ob"></i><strong>2</strong> observed only</li>
+  <li><i class="op"></i><strong>2</strong> open</li>
+</ul>
+<p class="ly-note">Confirmed for the cited public test inputs, not every possible input.</p>
 </div></section>
 <section class="ly-section" id="where-it-fits"><div class="ly-wrap">
 <h2>Where Spectrum fits</h2>
-<div class="ly-grid">
-<article><h3><a href="factory.html#graph-on">Graph-on</a> informs it.</h3><p>The frozen map points to the relationships and source lines that explain a behavior.</p></article>
-<article><h3><a href="prism.html">Prism</a> enforces it.</h3><p>The judge compares the replacement’s output with the reference behavior.</p></article>
-<article><h3><a href="aperture.html">Aperture</a> replays it.</h3><p>A reviewer can use the evidence to check the recorded comparison independently.</p></article>
-</div></div></section>
+<div class="lyfit">
+  <div class="n"><div class="v">informs</div><h3><a href="factory.html#graph-on">Graph-on</a></h3><p>The frozen map points to the relationships and source lines behind a behavior.</p></div>
+  <div class="j" aria-hidden="true">→</div>
+  <div class="n me"><div class="v">defines</div><h3>Spectrum</h3><p>The contract: every behavior the new code must keep, with its proof.</p></div>
+  <div class="j" aria-hidden="true">→</div>
+  <div class="n"><div class="v">enforces</div><h3><a href="prism.html">Prism</a></h3><p>The judge compares the replacement’s output with the reference behavior.</p></div>
+  <div class="j" aria-hidden="true">→</div>
+  <div class="n"><div class="v">replays</div><h3><a href="aperture.html">Aperture</a></h3><p>Anyone can use the evidence to check the comparison independently.</p></div>
+</div>
+</div></section>
 </main>
 
 <footer style="background: #FEFEFE; border-top: 1px solid #DDD7F2; padding: 32px 24px; font-size: 13px; color: #676985">
@@ -107,5 +180,14 @@ html{scroll-behavior:smooth}
 </footer>
 </div>
 
+<script>
+  const player = document.getElementById('lyspPlayer');
+  const pauseButton = document.getElementById('lyspPause');
+  pauseButton.addEventListener('click', () => {
+    const paused = player.classList.toggle('paused');
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    pauseButton.textContent = paused ? 'Play animation' : 'Pause animation';
+  });
+</script>
 </body>
 </html>
