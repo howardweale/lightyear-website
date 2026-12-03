@@ -39,8 +39,8 @@
 .lysp-k{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:1.4px;color:#8E8BB8;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
 .lysp-k b{font-weight:500;color:#5D5A8E}
 /* source panel */
-.lysp-code{font:13px/1.75 'IBM Plex Mono',monospace;margin:0;white-space:pre;overflow:hidden;color:#B9B5DC}
-.lysp-code span{display:block;padding:0 6px;border-radius:4px;position:relative}
+.lysp-code{font:13px/1.75 'IBM Plex Mono',monospace;margin:0;white-space:pre !important;overflow:hidden;color:#B9B5DC}
+.lysp-code > span{display:block;padding:0 6px;border-radius:4px;position:relative}
 .lysp-code i{font-style:normal;color:#5D5A8E;margin-right:12px}
 .lysp-code .hl{animation:lysp-hl var(--t) infinite}
 .lysp-code .ed{position:absolute;left:6px;top:0;right:0;color:#F4B66A;opacity:0;animation:lysp-edit var(--t) infinite}
@@ -184,5 +184,6 @@
 .lysp-caption { font-size: .85rem; line-height: 1.5; color: #b9b5dc; margin: 12px 0 0; }
 .lyfit .me h3 { color: white; }
 @media (max-width: 600px) {
-  .lysp-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lysp-edit-tag { display: none; }
+  .lysp-code { mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }

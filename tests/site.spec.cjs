@@ -65,14 +65,37 @@ for (const file of pages) {
       await noHorizontalScroll(page);
     } finally {
       if (file === 'spectrum.html') {
-        // Capture the real Observed-only frame halfway through the 16-second loop.
-        await page.locator('.lysp').evaluate(player => {
-          for (const animation of player.getAnimations({ subtree: true })) {
-            animation.pause();
-            animation.currentTime = animation.effect.getTiming().duration / 2;
+        const phone = page.viewportSize().width === 375;
+        const player = page.locator('.lysp');
+        await player.getByRole('button', { name: 'Pause animation' }).click();
+        await player.evaluate((element, fraction) => {
+          for (const animation of element.getAnimations({ subtree: true })) {
+            animation.currentTime = animation.effect.getTiming().duration * fraction;
           }
-        });
-        await expect(page.locator('.lysp-badge .s-obs')).toHaveCSS('opacity', '1');
+        }, phone ? 0.78 : 0.5);
+        if (phone) {
+          const code = player.locator('.lysp-code');
+          const overlay = code.locator('.ed');
+          await expect(overlay).toHaveCSS('opacity', '1');
+          await expect(code).toHaveCSS('white-space', 'pre');
+          await expect(overlay.locator('.lysp-edit-tag')).toBeHidden();
+          const boxes = await overlay.evaluate(edit => {
+            const row = edit.parentElement;
+            const compute = row.previousElementSibling.getBoundingClientRect();
+            const next = row.nextElementSibling.getBoundingClientRect();
+            return {
+              editBottom: edit.getBoundingClientRect().bottom,
+              nextTop: next.top,
+              computeHeight: compute.height,
+              lineHeight: parseFloat(getComputedStyle(row).lineHeight),
+            };
+          });
+          expect(boxes.editBottom).toBeLessThanOrEqual(boxes.nextTop);
+          expect(boxes.computeHeight).toBeCloseTo(boxes.lineHeight, 1);
+          await noHorizontalScroll(page);
+        } else {
+          await expect(player.locator('.s-obs')).toHaveCSS('opacity', '1');
+        }
       }
       const screenshot = testInfo.outputPath(testInfo.project.name + '-' + file.replace('.html', '.png'));
       await page.screenshot({ path: screenshot, fullPage: true });
